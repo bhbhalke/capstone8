@@ -1,0 +1,46 @@
+{% extends 'devices/base.html' %}
+
+{% block title %}Overview | NetPulse{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">NETWORK OPERATIONS</p>
+        <h1>Overview</h1>
+        <p class="heading-copy">A live snapshot of your managed network devices.</p>
+    </div>
+    <a class="button button-primary" href="{% url 'device_list' %}">View inventory</a>
+</section>
+
+<section class="metric-grid" aria-label="Device summary">
+    <article class="metric-card">
+        <p class="metric-label">Total devices</p>
+        <p class="metric-value">{{ total_devices }}</p>
+        <p class="metric-note">Registered in inventory</p>
+    </article>
+    <article class="metric-card">
+        <p class="metric-label">Online</p>
+        <p class="metric-value"><span class="status-dot online"></span>{{ online_devices }}</p>
+        <p class="metric-note">Currently reporting online</p>
+    </article>
+    <article class="metric-card">
+        <p class="metric-label">Offline</p>
+        <p class="metric-value"><span class="status-dot offline"></span>{{ offline_devices }}</p>
+        <p class="metric-note">Require attention</p>
+    </article>
+    <article class="metric-card">
+        <p class="metric-label">Locations</p>
+        <p class="metric-value">{{ location_count }}</p>
+        <p class="metric-note">Distinct deployment sites</p>
+    </article>
+</section>
+
+<section class="welcome-card">
+    <div>
+        <p class="eyebrow">DEVICE MANAGEMENT</p>
+        <h2>Your network, at a glance</h2>
+        <p>Review device details, check statuses, and find equipment across your locations.</p>
+    </div>
+    <a class="text-link" href="{% url 'device_list' %}">Explore device inventory <span aria-hidden="true">→</span></a>
+</section>
+{% endblock %}
